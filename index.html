@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SIMS MI V56 | Sistem Informasi Manajemen Sekolah</title>
+<title>SIMS Mentari Ilmu V59 | Sistem Informasi Manajemen Sekolah</title>
 <link rel="icon" type="image/png" href="https://mentariilmu.org/logo.png">
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -514,8 +514,8 @@ body{font-size:var(--v35-text)}.main,.content,#view,.panel,.page-head,.page-head
 <button type="button" data-mobile="more" onclick="toggleSidebar()"><span class="mobile-nav-icon"><i data-lucide="menu"></i></span><span class="mobile-nav-label">Menu</span></button>
 <button type="button" data-mobile="portalSiswa" class="student-mobile"><span class="mobile-nav-icon"><i data-lucide="house"></i></span><span class="mobile-nav-label">Beranda</span></button><button type="button" data-mobile="studentPersonal" class="student-mobile"><span class="mobile-nav-icon"><i data-lucide="id-card"></i></span><span class="mobile-nav-label">Pribadi</span></button><button type="button" data-mobile="studentPeriodic" class="student-mobile"><span class="mobile-nav-icon"><i data-lucide="clipboard-list"></i></span><span class="mobile-nav-label">Periodik</span></button><button type="button" data-mobile="studentValidation" class="student-mobile"><span class="mobile-nav-icon"><i data-lucide="shield-check"></i></span><span class="mobile-nav-label">Validasi</span></button><button type="button" data-mobile="studentMore18" class="student-mobile"><span class="mobile-nav-icon"><i data-lucide="history"></i></span><span class="mobile-nav-label">Riwayat</span></button></nav>
 <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h3 id="modalTitle">Tambah Data</h3><button class="close" onclick="closeModal()">✕</button></div><div class="modal-body" id="modalBody"></div><div class="modal-actions"><button class="btn" onclick="closeModal()">Batal</button><button class="btn primary" id="saveBtn">Simpan Data</button></div></div></div>
-<div class="modal-backdrop" id="importBackdrop" onclick="if(event.target===this)closeImportModal()"><div class="modal import-modal"><div class="modal-head"><div><h3 id="importTitle">Import Data</h3><small class="muted">Impor data master dari file Excel atau CSV</small></div><button class="close" onclick="closeImportModal()">✕</button></div><div class="modal-body">
-<div class="import-instructions"><b>Petunjuk import</b><p>Gunakan template yang tersedia agar nama kolom sesuai. File dapat dipilih melalui tombol atau diseret ke area unggah. Data akan ditambahkan ke database lokal aplikasi.</p></div>
+<div class="modal-backdrop" id="importBackdrop" onclick="if(event.target===this)closeImportModal()"><div class="modal import-modal"><div class="modal-head"><div><h3 id="importTitle">Import Data</h3><small class="muted">Impor data master ke database SIMS</small></div><button class="close" onclick="closeImportModal()">✕</button></div><div class="modal-body">
+<div class="import-instructions"><b>Petunjuk import</b><p>Gunakan template yang tersedia agar nama kolom sesuai. File dapat dipilih melalui tombol atau diseret ke area unggah. Data akan diperiksa, divalidasi, lalu disimpan ke database sekolah.</p></div>
 <div class="drop-zone" id="importDrop" onclick="document.getElementById('importFile').click()" ondragover="event.preventDefault();this.classList.add('dragover')" ondragleave="this.classList.remove('dragover')" ondrop="handleImportDrop(event)"><div class="drop-icon">⇧</div><b>Tarik dan lepaskan file di sini</b><span>atau klik untuk memilih file</span><small>Format yang didukung: .xlsx, .xls, .csv</small><input type="file" id="importFile" accept=".xlsx,.xls,.csv" hidden onclick="event.stopPropagation()" onchange="handleImportFile(this.files[0])"></div>
 <div class="import-file-info" id="importFileInfo" style="display:none"></div><div class="import-actions"><button class="btn" onclick="downloadImportTemplate(importType)">↓ Download Template</button><span id="importStatus" class="muted">Belum ada file dipilih</span></div><div class="import-preview" id="importPreview" style="display:none"></div>
 </div><div class="modal-actions"><button class="btn" onclick="closeImportModal()">Batal</button><button class="btn primary" id="importConfirm" onclick="confirmImport()" disabled>Import Data</button></div></div></div>
@@ -762,7 +762,7 @@ document.addEventListener('click',function(ev){
  const mob=ev.target.closest('[data-mobile]');if(mob){ev.preventDefault();ev.stopPropagation();if(mob.dataset.mobile==='more')toggleSidebar();else go(mob.dataset.mobile);return;}
 },true);
 function refreshIcons(){if(window.lucide&&window.lucide.createIcons){try{window.lucide.createIcons();}catch(e){console.warn(e)}}document.querySelectorAll("i[data-lucide]").forEach(el=>el.outerHTML=portalIcon(el.dataset.lucide))}
-function head(title,desc,action=''){return `<div class="page-head"><div><div class="eyebrow">SISTEM INFORMASI AKADEMIK</div><h1>${title}</h1><p>${desc}</p></div><div class="page-actions">${action}</div></div>`}
+function head(title,desc,action=''){return `<div class="page-head"><div><div class="eyebrow">SISTEM INFORMASI MANAJEMEN SEKOLAH</div><h1>${title}</h1><p>${desc}</p></div><div class="page-actions">${action}</div></div>`}
 
 function applySIMSStatIcons(){
  const pick=t=>{
@@ -993,7 +993,11 @@ function printStudentProfile(){
 #accessNav24[hidden],#accessSub24[hidden]{display:none!important}#accessSub24{padding-left:14px}#accessSub24 button{font-size:12px}#accessNav24 button{width:100%;text-align:left} .audit24{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f9;padding:12px;border-radius:8px;font-size:12px} [data-theme23=gradient] h2,[data-theme23=gradient] .stat-foot,[data-theme23=gradient] .stat-top small{color:white!important} [data-theme23=gradient]{position:relative;overflow:hidden} [data-theme23=gradient]:after{content:'';position:absolute;width:125px;height:125px;border:20px solid #ffffff15;border-radius:50%;right:-40px;bottom:-60px;pointer-events:none} .toolbar #search24{min-width:180px;flex:1} @media(max-width:600px){#accessSub24{padding-left:8px}.toolbar #search24{min-width:100%;}}
 </style><style id="v40-style">
 .tabs36{grid-template-columns:repeat(6,minmax(0,1fr))}.address40{padding:12px 14px;border:1px solid #ccebf0;background:#effbfc;color:#155e75;border-radius:10px;margin-top:12px;overflow-wrap:anywhere}.docs40{display:grid;gap:12px}.docrow40{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #e2e8f0;border-radius:12px;background:white;flex-wrap:wrap}.docrow40>div{flex:1;min-width:150px;overflow-wrap:anywhere}.docrow40 .btn{white-space:normal}.docrow40 small{display:block;color:#64748b}.docrow40 .ico40{display:grid;place-items:center;width:40px;height:40px;background:#ede9fe;color:#7c3aed;border-radius:10px;flex:none}.ico40 svg{width:20px;height:20px}.docupload40{display:grid;gap:10px;padding:16px;border:1px dashed #a5b4d8;border-radius:12px;background:#f8faff}.docupload40 input,.docupload40 select{width:100%;min-width:0}.docs40 .grid36{margin-top:10px}.roster40 .table-wrap{max-height:48vh;overflow:auto;min-height:100px}.roster40 .table-wrap table{display:table!important;width:100%;min-width:420px}.roster40 .table-wrap tr:not([hidden]){display:table-row!important}.roster40 .table-wrap td,.roster40 .table-wrap th{display:table-cell!important}.roster40 .table-wrap tbody{display:table-row-group!important}.roster40 .table-wrap thead{display:table-header-group!important}.roster40 .table-wrap tr[hidden]{display:none!important}.roster40 .metrics32{grid-template-columns:repeat(4,minmax(0,1fr))}.roster40{display:block!important}.roster40>*{margin-bottom:12px}.docrow40 select{max-width:100%}@media(max-width:1000px){.tabs36{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:767px){.tabs36{grid-template-columns:repeat(2,minmax(0,1fr))}.roster40 .metrics32{grid-template-columns:repeat(2,minmax(0,1fr))}.docrow40{padding:10px;gap:8px}.docrow40>div{min-width:0;flex-basis:60%}.docrow40 .btn{flex:1 1 auto;justify-content:center}.docupload40{padding:12px}}
-</style></head><body><main class="sheet"><div class="actions"><button onclick="window.print()">Cetak / Simpan PDF</button><button onclick="window.close()">Tutup</button></div><header class="head"><img src="https://mentariilmu.org/logo.png" alt="Logo sekolah"><div><h1>SMP IT MENTARI ILMU KARAWANG</h1><p>Dokumen Profil Peserta Didik · Tahun Ajaran ${esc(activeTA()?.nama||'—')}</p></div></header><div class="title"><h2>PROFIL PESERTA DIDIK</h2><p>Data pribadi dan data periodik semester aktif</p></div>${rows}<div class="foot">Dokumen dicetak dari Sistem Informasi Manajemen Sekolah SMP IT Mentari Ilmu · ${new Date().toLocaleDateString('id-ID')}</div></main>\x3cscript>window.onload=()=>setTimeout(()=>window.print(),500)<\/script></body></html>`);w.document.close();
+</style></head><body><main class="sheet"><div class="actions"><button onclick="window.print()">Cetak / Simpan PDF</button><button onclick="window.close()">Tutup</button></div><header class="head"><img src="https://mentariilmu.org/logo.png" alt="Logo sekolah"><div><h1>SMP IT MENTARI ILMU KARAWANG</h1><p>Dokumen Profil Peserta Didik · Tahun Ajaran ${esc(activeTA()?.nama||'—')}</p></div></header><div class="title"><h2>PROFIL PESERTA DIDIK</h2><p>Data pribadi dan data periodik semester aktif</p></div>${rows}<div class="foot">Dokumen dicetak dari Sistem Informasi Manajemen Sekolah SMP IT Mentari Ilmu · ${new Date().toLocaleDateString('id-ID')}</div></main>\x3cscript>window.onload=()=>setTimeout(()=>window.print(),500)<\/script>
+
+
+
+</body></html>`);w.document.close();
 }
 
 function studentEditPersonal(){if(currentRole()!=='Siswa')return;const st=studentForAccount(currentAccount());if(!st)return;const keys=[['nisn','NISN'],['nik','NIK'],['name','Nama Lengkap'],['nickname','Nama Panggilan'],['gender','Jenis Kelamin'],['birthPlace','Tempat Lahir'],['birthDate','Tanggal Lahir'],['address','Alamat'],['rt','RT'],['rw','RW'],['village','Desa/Kelurahan'],['district','Kecamatan'],['city','Kabupaten/Kota'],['province','Provinsi'],['postalCode','Kode Pos'],['studentPhone','No. HP Siswa'],['fatherName','Nama Ayah'],['fatherStatus','Status Ayah'],['fatherPhone','No. HP Ayah'],['motherName','Nama Ibu'],['motherStatus','Status Ibu'],['motherPhone','No. HP Ibu']];document.getElementById('modalTitle').textContent='Ajukan Perubahan Data Pribadi';document.getElementById('modalBody').innerHTML=`<div class="user-credential-note">Perubahan tidak langsung diterapkan. Admin harus menyetujuinya.</div><div class="field-row">${keys.map(([k,l])=>`<div class="field"><label>${l}</label><input data-change="${k}" type="${k==='birthDate'?'date':'text'}" value="${esc(st[k]||'')}"></div>`).join('')}</div><div class="field"><label>Alasan perubahan</label><textarea id="studentRequestReason" rows="2"></textarea></div>${evidenceField()}`;document.getElementById('saveBtn').textContent='Kirim Pengajuan';document.getElementById('saveBtn').onclick=async()=>{const changes={};document.querySelectorAll('[data-change]').forEach(el=>{if(String(st[el.dataset.change]??'')!==el.value.trim())changes[el.dataset.change]={old:st[el.dataset.change]??'',new:el.value.trim()}});if(!Object.keys(changes).length){toast('Tidak ada perubahan');return}const ev=await readEvidenceFile(document.getElementById('studentRequestEvidence'));if(ev===false)return;if(!ev){toast('Silakan unggah bukti perubahan data');return}submitStudentRequest('pribadi',changes,document.getElementById('studentRequestReason').value,ev);closeModal();render()};document.getElementById('modalBackdrop').classList.add('show')}
@@ -1300,7 +1304,7 @@ function openImportModal(type){
  document.getElementById('importTitle').textContent=monitor?'Import / Update Massal Data '+base:'Import Data '+base;
  document.querySelector('#importBackdrop .import-instructions p').textContent=monitor
  ?'Unduh template yang sudah berisi data '+base+' saat ini. Ubah nilai pada kolom yang diperlukan lalu unggah kembali. Data dicocokkan berdasarkan ID/ERN/NIPD/NISN. Baris yang tidak cocok dilewati dan sel kosong mempertahankan nilai lama.'
- :'Gunakan template yang tersedia agar nama kolom sesuai. File dapat dipilih melalui tombol atau diseret ke area unggah. Data akan ditambahkan ke database lokal aplikasi.';
+ :'Gunakan template yang tersedia agar nama kolom sesuai. File dapat dipilih melalui tombol atau diseret ke area unggah. Data akan diperiksa, divalidasi, lalu disimpan ke database sekolah.';
  document.getElementById('importFileInfo').style.display='none';document.getElementById('importPreview').style.display='none';document.getElementById('importStatus').textContent='Belum ada file dipilih';document.getElementById('importConfirm').disabled=true;document.getElementById('importFile').value='';document.getElementById('importBackdrop').classList.add('show');
 }
 function closeImportModal(){document.getElementById('importBackdrop').classList.remove('show')}
@@ -3154,7 +3158,7 @@ const importBase56=confirmImport;
 confirmImport=async function(){if(importType!=='kelas')return importBase56();if(!pendingImportRows.length)return;if(!v30active())return toast('Aktifkan tahun ajaran terlebih dahulu.');const records=pendingImportRows.map(r=>({classId:rowVal(r,'ClassID','ID Kelas','Kode Kelas','classId'),name:rowVal(r,'Nama Kelas','Nama','name'),level:grade57(rowVal(r,'Tingkat','level')),capacity:rowVal(r,'Kapasitas','capacity'),guruId:rowVal(r,'ID GTK','GuruID','guruId'),status:rowVal(r,'Status','status')||'Aktif'}));if(records.some(r=>!r.name||!['VII','VIII','IX'].includes(r.level)||!Number.isInteger(Number(r.capacity))||Number(r.capacity)<=0))return toast('Periksa nama kelas, tingkat dan kapasitas pada file impor.');const result=await mutate53('importKelas',{records},{message:'Impor kelas berhasil diproses.'});if(result){pendingImportRows=[];document.getElementById('importBackdrop')?.classList.remove('show');}};
 
 
-// SIMS V57 — single top-layer process dialog; preserve legacy storage/API identifiers.
+// SIMS V58 — single top-layer process dialog; preserve legacy storage/API identifiers.
 const process57=document.getElementById('processPopup');
 process57.addEventListener('cancel',e=>e.preventDefault());
 function paintProcess57(){return new Promise(resolve=>{let done=false;const finish=()=>{if(!done){done=true;resolve();}};setTimeout(finish,100);if(!document.hidden)requestAnimationFrame(()=>requestAnimationFrame(finish));});}
@@ -3179,7 +3183,7 @@ openForm=function(type,record=null){const ret=openForm57base(type,record);if(!['
 const input36base57=input36;
 input36=function(e){input36base57(e);const u=ui36;if(!u||u.mode!=='edit'||e.disabled||currentRole()!=='Admin Sekolah')return;const k=e.dataset.k36;if(k==='siswaId')u.idManual57=true;if(k==='nipd'&&!u.stId&&!u.idManual57){u.draft.siswaId=e.value;const f=document.getElementById('f36-siswaId');if(f)f.value=e.value;}};
 const saveForm57base=saveForm;
-saveForm=async function(type,fields){if(type==='kelas'||type==='siswa'){const old=records53(type).find(r=>r.id===editing?.id);const el=document.querySelector(`#modalBody [name="${type==='kelas'?'classId':'siswaId'}"]`);const desired=String(el?.value||'').trim();if(!desired)return toast((type==='kelas'?'ClassID':'SiswaID')+' wajib diisi.');if(old&&desired!==String(old.id)&&!await v35Confirm('Ubah ID '+old.id+' menjadi '+desired+'? Referensi yang didukung akan disesuaikan. Sistem menolak perubahan jika relasi belum aman.'))return;}
+saveForm=async function(type,fields){if(type==='kelas'||type==='siswa'){const old=records53(type).find(r=>r.id===editing?.id);const el=document.querySelector(`#modalBody [name="${type==='kelas'?'classId':'siswaId'}"]`);const desired=String(el?.value||'').trim();if(!desired)return toast((type==='kelas'?'ClassID':'SiswaID')+' wajib diisi.');const previous=old?(type==='kelas'?String(old.classCode||old.id):String(old.id)):'';if(old&&desired!==previous&&!await v35Confirm('Ubah '+(type==='kelas'?'ClassID ':'SiswaID ')+previous+' menjadi '+desired+'? Referensi yang didukung akan disesuaikan. Sistem menolak perubahan jika relasi belum aman.'))return;}
  return saveForm57base(type,fields);};
 save36=async function(){const u=ui36;if(!u||u.mode!=='edit')return;const old=siswa.find(s=>s.id===u.stId),record={...u.draft};if(!old&&!record.siswaId)record.siswaId=String(record.nipd||'');if(!record.siswaId)return toast('SiswaID wajib diisi.');const err=valid36(record,null,old||{});if(err)return toast(err);const rename=old&&String(old.id)!==String(record.siswaId);if(!await v35Confirm(rename?'Ubah SiswaID '+old.id+' menjadi '+record.siswaId+'? Referensi yang didukung akan disesuaikan.':'Simpan seluruh kategori data siswa?'))return;if(ui36!==u)return;await mutate53(old?'updateSiswa':'tambahSiswa',{id:old?.id,revision:old?.revision,record},{after:()=>{ui36=null},page:'siswa'});};
 // Keep the current profile brand even if an older database saved the legacy label.
@@ -3187,6 +3191,382 @@ const hydrate57base=hydrate53;hydrate53=function(v){hydrate57base(v);if(!config2
 document.title='SIMS Mentari Ilmu — Sistem Informasi Manajemen Sekolah';
 
 document.getElementById('loginForm').addEventListener('submit',login);
+
+
+/* SIMS V58 — Blogger-safe inline icons, server-side Excel import, and truthful statistic loading. */
+(function SIMSV58(){
+  'use strict';
+  const norm58 = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  const alias58 = {
+    siswaid:'siswaId',idsiswa:'siswaId',idpesertadidik:'siswaId',
+    nipd:'nipd',nis:'nipd',nomorinduk:'nipd',nomorindukpesertadidik:'nipd',
+    nisn:'nisn',nomorinduksiswanasional:'nisn',
+    nik:'nik',nomorindukkependudukan:'nik',
+    namalengkap:'name',nama:'name',namapesertadidik:'name',namasiswa:'name',namamurid:'name',
+    namapanggilan:'nickname',
+    jeniskelamin:'gender',jk:'gender',lp:'gender',
+    tempatlahir:'birthPlace',tempatlahirpesertadidik:'birthPlace',
+    tanggallahir:'birthDate',tgllahir:'birthDate',
+    agama:'religion',noregistrasiaktalahir:'birthCertificate',nomoraktalahir:'birthCertificate',
+    anakkeberapa:'childOrder',anakke:'childOrder',kebutuhankhusus:'specialNeeds',
+    paudformal:'formalPAUD',paudformaltk:'formalPAUD',paudnonformal:'nonFormalPAUD',paudnonformalkbtpasps:'nonFormalPAUD',
+    hobi:'hobby',citacita:'careerAspiration',hobilainnya:'hobbyOther',citacitalainnya:'careerOther',
+    namaorangtua:'parent',nomorhporangtua:'phone',
+    jenispendaftaran:'registrationType',
+    tanggalmasuksekolah:'schoolEntryDate',tanggalmasuk:'schoolEntryDate',
+    tahunmasuk:'year',tahunajaranmasuk:'year',
+    sekolahasal:'previousSchool',asalsekolah:'previousSchool',
+    classid:'classId',idrombel:'classId',koderombel:'classId',kodekelas:'classId',
+    namakelas:'class',namarombel:'class',rombel:'class',rombelsaatini:'class',kelas:'class',
+    tingkat:'tingkat',tingkatkelas:'tingkat',
+    statussiswa:'status',status:'status',
+    notelepon:'telephone',nomortelepon:'telephone',nohpsiswa:'studentPhone',nomorhpsiswa:'studentPhone',
+    emailsiswa:'studentEmail',email:'studentEmail',
+    jenistinggal:'livingType',alattransportasi:'transport',
+    namaayah:'fatherName',namaayahkandung:'fatherName',namabapak:'fatherName',statusayah:'fatherStatus',nikayah:'fatherNik',
+    tahunlahirayah:'fatherBirthYear',pendidikanayah:'fatherEducation',pekerjaanayah:'fatherJob',penghasilanayah:'fatherIncome',
+    nohpayah:'fatherPhone',nomorhpayah:'fatherPhone',teleponayah:'fatherPhone',
+    namaibu:'motherName',namaibukandung:'motherName',statusibu:'motherStatus',nikibu:'motherNik',
+    tahunlahiribu:'motherBirthYear',pendidikanibu:'motherEducation',pekerjaanibu:'motherJob',penghasilanibu:'motherIncome',
+    nohpibu:'motherPhone',nomorhpibu:'motherPhone',teleponibu:'motherPhone',
+    memilikiwali:'hasGuardian',namawali:'guardianName',hubunganwali:'guardianRelation',nikwali:'guardianNik',nohpwali:'guardianPhone',
+    nokartukeluarga:'familyCard',nomorkartukeluarga:'familyCard',kk:'familyCard',
+    namakepalakeluarga:'familyHead',statuskepalakeluarga:'familyHeadStatus',
+    alamat:'address',alamatjalan:'address',rt:'rt',rw:'rw',dusun:'dusun',
+    provinsi:'province',kabupatenkota:'city',kabupaten:'city',kota:'city',kecamatan:'district',
+    desakelurahan:'village',desakel:'village',kelurahan:'village',kodepos:'postalCode',
+    penerimakpspkh:'kps',nomorkpspkh:'kpsNumber',penerimakip:'kip',nomorkip:'kipNumber',
+    nomorkks:'kksNumber',layakpip:'pipEligible',alasanlayakpip:'pipReason',penerimapip:'pipRecipient',
+    samadengalamatkartukeluarga:'sameAddress',statusbelajarid:'learningIdStatus',usernamebelajarid:'learningIdUsername',
+    created:'createdAt'
+  };
+  // Correct aliases containing spaces accidentally avoided in object literals above.
+  alias58['jenispendaftaran'] = 'registrationType';
+  alias58['namaterteradikip'] = 'kipName';
+  alias58.emailsekolah = 'schoolEmail';
+
+  function fieldKey58(header){
+    const n=norm58(header);
+    if(alias58[n]) return alias58[n];
+    const schemaLabels={
+      id:'id',siswaId:'siswaId',nipd:'nipd',nisn:'nisn',nik:'nik',name:'name',nickname:'nickname',gender:'gender',
+      birthPlace:'birthPlace',birthDate:'birthDate',religion:'religion',birthCertificate:'birthCertificate',childOrder:'childOrder',
+      specialNeeds:'specialNeeds',registrationType:'registrationType',schoolEntryDate:'schoolEntryDate',year:'year',previousSchool:'previousSchool',
+      formalPAUD:'formalPAUD',nonFormalPAUD:'nonFormalPAUD',hobby:'hobby',careerAspiration:'careerAspiration',tingkat:'tingkat',classId:'classId',
+      status:'status',telephone:'telephone',studentPhone:'studentPhone',studentEmail:'studentEmail',livingType:'livingType',transport:'transport',
+      fatherName:'fatherName',fatherStatus:'fatherStatus',fatherNik:'fatherNik',fatherBirthYear:'fatherBirthYear',fatherEducation:'fatherEducation',fatherJob:'fatherJob',fatherIncome:'fatherIncome',fatherPhone:'fatherPhone',fatherSpecialNeeds:'fatherSpecialNeeds',
+      motherName:'motherName',motherStatus:'motherStatus',motherNik:'motherNik',motherBirthYear:'motherBirthYear',motherEducation:'motherEducation',motherJob:'motherJob',motherIncome:'motherIncome',motherPhone:'motherPhone',motherSpecialNeeds:'motherSpecialNeeds',
+      hasGuardian:'hasGuardian',guardianName:'guardianName',guardianRelation:'guardianRelation',guardianNik:'guardianNik',guardianBirthYear:'guardianBirthYear',guardianEducation:'guardianEducation',guardianJob:'guardianJob',guardianIncome:'guardianIncome',guardianPhone:'guardianPhone',
+      familyCard:'familyCard',familyHead:'familyHead',familyHeadStatus:'familyHeadStatus',address:'address',rt:'rt',rw:'rw',dusun:'dusun',province:'province',city:'city',district:'district',village:'village',postalCode:'postalCode',kps:'kps',kpsNumber:'kpsNumber',kip:'kip',kipNumber:'kipNumber',kipName:'kipName',kksNumber:'kksNumber',pipEligible:'pipEligible',pipReason:'pipReason',pipRecipient:'pipRecipient',learningIdStatus:'learningIdStatus',learningIdUsername:'learningIdUsername',schoolEmail:'schoolEmail'
+    };
+    for(const [key,label] of Object.entries(schemaLabels)) if(norm58(key)===n) return label;
+    if(typeof siswaHeaders!=='undefined'){
+      for(const headerName of siswaHeaders) if(norm58(headerName)===n) return alias58[n]||null;
+    }
+    return null;
+  }
+  function date58(value){
+    const s=String(value??'').trim(); if(!s) return '';
+    if(/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    let m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);
+    if(m){const d=m[1].padStart(2,'0'),mo=m[2].padStart(2,'0');return `${m[3]}-${mo}-${d}`;}
+    m=s.match(/^(\d{4})[\/.-](\d{1,2})[\/.-](\d{1,2})$/);
+    if(m)return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+    return s;
+  }
+  function mapImportRow58(source,kind){
+    const out={};
+    for(const [header,value] of Object.entries(source||{})){
+      const key=fieldKey58(header); if(!key) continue;
+      const v=String(value??'').trim(); if(v==='') continue;
+      out[key]=v;
+    }
+    if(kind==='siswa'){
+      out.nipd=String(out.nipd||'').trim();
+      out.siswaId=String(out.siswaId||'').trim();
+      const gender=norm58(out.gender||'');
+      if(['l','lakilaki','pria','1'].includes(gender)) out.gender='L';
+      else if(['p','perempuan','wanita','2'].includes(gender)) out.gender='P';
+      if(out.birthDate) out.birthDate=date58(out.birthDate);
+      if(!out.status) out.status='Aktif';
+      if(!out.name && source){
+        const nameKey=Object.keys(source).find(k=>['nama','namalengkap','namapesertadidik','namasiswa'].includes(norm58(k)));
+        if(nameKey) out.name=String(source[nameKey]||'').trim();
+      }
+      if(!out.tingkat){
+        const cls=String(out.class||'');
+        const m=cls.match(/^(VII|VIII|IX|7|8|9)\b/i);
+        if(m) out.tingkat=({'7':'VII','8':'VIII','9':'IX'})[m[1]]||m[1].toUpperCase();
+      }
+      if(!out.classId && out.class && Array.isArray(kelas)){
+        const needle=norm58(out.class);
+        const found=kelas.find(k=>norm58(k.classId||k.id)===needle||norm58((k.level||'')+' '+(k.name||''))===needle||norm58(k.name)===needle);
+        if(found) out.classId=String(found.classId||found.id);
+      }
+      if(!out.classId && out.class && Array.isArray(kelas)){
+        const needle=norm58(out.class);
+        const found=kelas.find(k=>norm58(k.name)===needle);
+        if(found) out.classId=String(found.classId||found.id);
+      }
+    } else if(kind==='gtk'){
+      out.name=out.name||'';
+      out.ern=out.ern||'';
+      if(!out.status)out.status='Aktif';
+      const gender=norm58(out.gender||'L');out.gender=['p','perempuan','wanita','2'].includes(gender)?'P':'L';
+      if(!out.type)out.type='Guru';
+    }
+    return out;
+  }
+  function parseCsv58(text){
+    const sample=String(text||'').replace(/^\uFEFF/,'').split(/\r?\n/).slice(0,5).join('\n');
+    const candidates=[',',';','\t']; let delimiter=',';let best=-1;
+    for(const d of candidates){let score=0,quoted=false;for(const ch of sample){if(ch==='"')quoted=!quoted;else if(ch===d&&!quoted)score++;}if(score>best){best=score;delimiter=d;}}
+    const rows=[];let row=[],cell='',quoted=false,s=String(text||'').replace(/^\uFEFF/,'');
+    for(let i=0;i<s.length;i++){const ch=s[i];if(ch==='"'&&s[i+1]==='"'&&quoted){cell+='"';i++;}else if(ch==='"'){quoted=!quoted;}else if(ch===delimiter&&!quoted){row.push(cell);cell='';}else if((ch==='\n'||ch==='\r')&&!quoted){if(ch==='\r'&&s[i+1]==='\n')i++;row.push(cell);if(row.some(x=>String(x).trim()!==''))rows.push(row);row=[];cell='';}else cell+=ch;}
+    row.push(cell);if(row.some(x=>String(x).trim()!==''))rows.push(row);return rows;
+  }
+  const headerScore58 = row => {
+    const keys=(row||[]).map(norm58);let score=0;
+    if(keys.some(x=>['nama','namalengkap','namapesertadidik','namasiswa'].includes(x)))score+=4;
+    if(keys.some(x=>['nipd','nis','nomorinduk','nomorindukpesertadidik'].includes(x)))score+=4;
+    if(keys.some(x=>['nisn','nomorinduksiswanasional'].includes(x)))score+=2;
+    if(keys.some(x=>['jeniskelamin','jk','lp'].includes(x)))score+=2;
+    if(keys.some(x=>['tempatlahir'].includes(x)))score++;
+    if(keys.some(x=>['tanggallahir','tgllahir'].includes(x)))score++;
+    if(keys.some(x=>['classid','idrombel','namakelas','rombel','kelas','rombelsaatini'].includes(x)))score++;
+    return score;
+  };
+  function rowsFromMatrix58(matrix){
+    let best={score:0,index:-1};
+    for(let i=0;i<Math.min(40,matrix.length);i++){const score=headerScore58(matrix[i]);if(score>best.score)best={score,index:i};}
+    if(best.index<0||best.score<6)throw new Error('Baris judul kolom tidak ditemukan. Pastikan file memuat Nama Lengkap dan NIPD atau NISN.');
+    const headers=(matrix[best.index]||[]).map(v=>String(v??'').trim());
+    const rows=[];
+    for(let i=best.index+1;i<matrix.length;i++){
+      const vals=matrix[i]||[];const obj={};let filled=false;
+      headers.forEach((h,j)=>{if(!h)return;const v=vals[j]??'';obj[h]=String(v??'').trim();if(String(v??'').trim()!=='')filled=true;});
+      if(filled)rows.push(obj);
+    }
+    return {rows,headerRow:best.index+1,score:best.score};
+  }
+  async function handleImportFile58(file){
+    if(!file)return;
+    const ext=String(file.name.split('.').pop()||'').toLowerCase();
+    if(!['xlsx','xls','csv'].includes(ext)){toast('Format file harus XLSX, XLS, atau CSV.');return;}
+    try{
+      let chosen=null,chosenName='';
+      if(ext==='csv'){
+        const parsed=rowsFromMatrix58(parseCsv58(await file.text()));chosen=parsed;chosenName='CSV';
+      }else{
+        if(!window.XLSX)throw new Error('Komponen pembaca Excel belum tersedia. Muat ulang halaman atau gunakan file CSV.');
+        const buffer=await file.arrayBuffer();const wb=XLSX.read(buffer,{type:'array',cellDates:false,cellNF:true,raw:false});
+        let best=null;
+        for(const sheetName of wb.SheetNames){const ws=wb.Sheets[sheetName];if(!ws)continue;const matrix=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:false,blankrows:false});try{const parsed=rowsFromMatrix58(matrix);if(!best||parsed.score>best.score||parsed.rows.length>best.rows.length)best={...parsed,name:sheetName};}catch(e){}}
+        if(!best)throw new Error('Tidak ditemukan sheet dengan kolom Nama Lengkap dan NIPD/NISN.');
+        chosen=best;chosenName=best.name;
+      }
+      pendingImportRows=chosen.rows;
+      window.__importMeta58={file:file.name,sheet:chosenName,headerRow:chosen.headerRow||1};
+      const info=document.getElementById('importFileInfo');info.style.display='block';info.textContent=`✓ ${file.name} · Sheet: ${chosenName} · Header baris ${chosen.headerRow||1} · ${pendingImportRows.length} baris`;
+      document.getElementById('importStatus').textContent=pendingImportRows.length?'Periksa pratinjau dan validasi sebelum mengimpor.':'Tidak ada baris data.';
+      document.getElementById('importConfirm').disabled=!pendingImportRows.length;
+      renderImportPreview58();
+    }catch(err){pendingImportRows=[];document.getElementById('importConfirm').disabled=true;document.getElementById('importStatus').textContent='File belum dapat diproses';toast('Gagal membaca Excel: '+err.message);console.error('SIMS V58 import parse',err);}
+  }
+  function renderImportPreview58(){
+    const el=document.getElementById('importPreview');if(!el)return;
+    if(!pendingImportRows.length){el.style.display='none';return;}
+    const kind=importType==='gtk'?'gtk':'siswa';const sample=pendingImportRows.slice(0,5).map(r=>mapImportRow58(r,kind));
+    const cols=kind==='siswa'?[['name','Nama Lengkap'],['nipd','NIPD'],['nisn','NISN'],['gender','Jenis Kelamin'],['classId','ClassID']]:[['name','Nama Lengkap'],['ern','ERN'],['role','Jabatan'],['type','Jenis GTK']];
+    el.style.display='block';el.innerHTML=`<div style="overflow:auto"><table><thead><tr>${cols.map(c=>`<th>${escapeHtml(c[1])}</th>`).join('')}</tr></thead><tbody>${sample.map(r=>`<tr>${cols.map(c=>`<td>${escapeHtml(r[c[0]]||'—')}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div style="padding:8px 10px;font-size:11px;color:#64748b">Pratinjau ${Math.min(5,pendingImportRows.length)} dari ${pendingImportRows.length} baris. Header ditemukan pada baris ${window.__importMeta58?.headerRow||1}.</div>`;
+  }
+  function validateImport58(rows,kind){
+    const errors=[],seen=new Set();
+    rows.forEach((raw,i)=>{
+      const r=mapImportRow58(raw,kind);const rowNo=i+1;
+      if(kind==='siswa'){
+        if(!r.name)errors.push(`Baris data ${rowNo}: Nama Lengkap belum diisi.`);
+        if(!r.nipd)errors.push(`Baris data ${rowNo}: NIPD belum diisi.`);
+        if(!['L','P'].includes(r.gender))errors.push(`Baris data ${rowNo}: Jenis Kelamin harus L atau P.`);
+        const key='NIPD:'+r.nipd;if(r.nipd&&seen.has(key))errors.push(`Baris data ${rowNo}: NIPD duplikat di dalam file (${r.nipd}).`);if(r.nipd)seen.add(key);
+        if(r.nisn&&!/^\d{10}$/.test(r.nisn))errors.push(`Baris data ${rowNo}: NISN harus 10 digit (${r.nisn}).`);
+        if(r.classId&&!kelas.some(k=>String(k.classId||k.id)===String(r.classId)))errors.push(`Baris data ${rowNo}: ClassID ${r.classId} tidak ditemukan pada Data Kelas.`);
+      }else{
+        if(!r.name)errors.push(`Baris data ${rowNo}: Nama Lengkap belum diisi.`);
+        if(!r.ern)errors.push(`Baris data ${rowNo}: ERN GTK belum diisi.`);
+        const key='ERN:'+r.ern;if(r.ern&&seen.has(key))errors.push(`Baris data ${rowNo}: ERN duplikat di dalam file (${r.ern}).`);if(r.ern)seen.add(key);
+      }
+    });
+    return errors;
+  }
+  async function importOnline58(kind){
+    if(!token53){toast('Sesi login tidak tersedia. Silakan masuk kembali.');return false;}
+    if(busy53)return false;
+    const records=pendingImportRows.map(r=>mapImportRow58(r,kind));
+    const mode=document.getElementById('importMode58')?.value||'create';
+    const errors=validateImport58(pendingImportRows,kind);
+    if(errors.length){v35Dialog('warning','Periksa Data Import',errors.slice(0,25).join('\n')+(errors.length>25?`\n... dan ${errors.length-25} kesalahan lainnya.`:''));return false;}
+    const action=kind==='siswa'?'importSiswa':'importGTK';
+    const chunks=[];for(let i=0;i<records.length;i+=200)chunks.push(records.slice(i,i+200));
+    busy53=true;let created=0,updated=0,skipped=0,unplaced=0,completed=0;
+    try{
+      loading53(true,kind==='siswa'?'Mengimpor Data Siswa':'Mengimpor Data GTK',`Memproses ${records.length} rekaman. Mohon tunggu hingga proses selesai.`);
+      for(let i=0;i<chunks.length;i++){
+        const requestId=id53();
+        try{
+          const reply=await apiRequest(action,{records:chunks[i],mode,requestId,wantDelta:true});
+          const result=reply?.result||reply||{};
+          created+=Number(result.created||0);updated+=Number(result.updated||0);skipped+=Number(result.skipped||0);unplaced+=Number(result.unplaced||0);completed+=chunks[i].length;
+          if(reply?.versions)acceptVersions55(reply.versions);
+        }catch(e){
+          if(!e.code||['TRANSACTION_UNKNOWN','SERVER_ERROR'].includes(e.code))uncertain53=requestId;
+          throw new Error(`Bagian ${i+1} dari ${chunks.length} gagal: ${e.message}. ${uncertain53?'Status transaksi belum pasti. Periksa status transaksi sebelum mengulangi import.':''}`);
+        }
+      }
+      closeImportModal();pendingImportRows=[];
+      loading53(false);
+      busy53=false;
+      if(versions55){for(const [p,e] of pageCache54)if(stale55(e)&&allowed55(p))enqueue55(p,p===page?100:1,true);}
+      await refresh53(page);
+      toast(`Import selesai. ${created} ditambahkan, ${updated} diperbarui, ${skipped} dilewati${unplaced?`, ${unplaced} belum ditempatkan ke rombel`:''}.`);
+      return true;
+    }catch(e){loading53(false);error53(e);return false;}
+    finally{busy53=false;}
+  }
+  const originalHandleImport58=handleImportFile;
+  handleImportFile=handleImportFile58;
+  const originalOpenImport58=openImportModal;
+  openImportModal=function(type){
+    originalOpenImport58(type);
+    const instructions=document.querySelector('#importBackdrop .import-instructions');
+    if(instructions&&!document.getElementById('importMode58'))instructions.insertAdjacentHTML('afterend',`<div id="importModeWrap58" class="field" style="margin:0 0 14px"><label for="importMode58">Mode Import</label><select id="importMode58"><option value="create">Tambah data baru saja</option><option value="merge">Smart Merge: tambah baru dan perbarui yang cocok</option><option value="update">Update data yang sudah terdaftar saja</option></select><small class="muted">Pencocokan siswa menggunakan NIPD, NISN, dan SiswaID. Sel kosong tidak menghapus data lama pada mode Smart Merge.</small></div>`);
+    const wrap=document.getElementById('importModeWrap58');if(wrap)wrap.hidden=!['siswa','gtk'].includes(type);
+    const p=document.querySelector('#importBackdrop .import-instructions p');if(p&&!['monitorGtk','monitorSiswa'].includes(type))p.textContent='Pilih file Excel/CSV. Sistem mendeteksi sheet dan baris judul kolom, menampilkan pratinjau, memvalidasi data, lalu menyimpan hasil impor ke database SIMS.';
+  };
+  const priorConfirmImport58=confirmImport;
+  confirmImport=async function(){
+    if(importType==='siswa'||importType==='gtk')return importOnline58(importType);
+    return priorConfirmImport58();
+  };
+  // Inline SVG is the primary icon source. No icon-font glyphs or remote icon CDN required.
+  const priorRefreshIcons58=refreshIcons;
+  refreshIcons=function(){
+    try{priorRefreshIcons58();}catch(e){console.warn('Icon fallback',e);}
+    document.querySelectorAll('i[data-lucide]').forEach(el=>{el.outerHTML=portalIcon(el.dataset.lucide||'clipboard-list');});
+    document.querySelectorAll('.drop-icon').forEach(el=>{if(!el.querySelector('svg'))el.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 20h16"/></svg>';});
+    document.querySelectorAll('.stat-icon').forEach((el,i)=>{if(!el.querySelector('svg')){const icon=['users','check-circle','school','clipboard-check'][i%4];el.innerHTML=portalIcon(icon);}});
+    document.querySelectorAll('.mobile-nav-icon i').forEach(el=>{el.outerHTML=portalIcon(el.dataset.lucide||'layout-dashboard');});
+  };
+  // Remove legacy Unicode pseudo-icons that Blogger may substitute with arbitrary glyphs.
+  const css=document.createElement('style');css.id='sims-v58-compat';css.textContent=`
+    .stat-icon:before,.stat-icon:after,.master-stat .ms-icon:before,.ms-icon:before{content:none!important;display:none!important}
+    .stat-icon svg,.drop-icon svg,.mobile-nav-icon svg{display:block;width:22px;height:22px;max-width:100%;max-height:100%;}
+    .drop-icon{font-size:0!important}
+    #processPopup[open]{display:flex!important;visibility:visible!important;opacity:1!important;}
+    #processPopup::backdrop{background:transparent!important}
+    .stat-value-spinner58{display:inline-block;width:21px;height:21px;border:3px solid #e5eaf2;border-top-color:#3157d5;border-radius:50%;vertical-align:middle;animation:simsSpin58 .8s linear infinite}
+    @keyframes simsSpin58{to{transform:rotate(360deg)}}
+    @media(prefers-reduced-motion:reduce){.stat-value-spinner58{animation-duration:2.5s}}
+    #importModeWrap58 small{line-height:1.5}
+  `;document.head.appendChild(css);
+  const baseShow55=show55;
+  show55=function(p,e,first=false){
+    baseShow55(p,e,first);
+    const root=document.getElementById('view');
+    if(!e&&root){root.inert=false;root.removeAttribute('aria-busy');root.querySelectorAll('.master-stat strong,.stat h2,.request-stat strong,.sp-stat strong,.c29-stat strong,.stat51 strong,.stat45 strong').forEach(el=>{el.innerHTML='<span class="stat-value-spinner58" role="status" aria-label="Memuat nilai statistik"></span>';});}
+    refreshIcons();
+  };
+  // Refresh SVG icons whenever newly rendered page fragments are inserted.
+  let iconFrame58=false;
+  new MutationObserver(()=>{if(iconFrame58)return;iconFrame58=true;requestAnimationFrame(()=>{iconFrame58=false;refreshIcons();});}).observe(document.getElementById('view')||document.body,{childList:true,subtree:true});
+  // Blogger-safe startup cleanup: no external icon font is required for the app chrome.
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>refreshIcons(),{once:true});else refreshIcons();
+})();
+
 </script>
+
+
+<!-- SIMS V59: Universal Import, readable IDs, class code compatibility -->
+<script>
+(function(){
+  const normalize59=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  function mapImportRow59(source,kind){
+    const out={};const aliases={
+      siswa:{siswaid:'siswaId',idsiswa:'siswaId',nipd:'nipd',nis:'nipd',nisn:'nisn',nik:'nik',namalengkap:'name',nama:'name',namasiswa:'name',namapesertadidik:'name',namapanggilan:'nickname',jeniskelamin:'gender',jk:'gender',tempatlahir:'birthPlace',tanggallahir:'birthDate',tgllahir:'birthDate',agama:'religion',classid:'classCode',kodekelas:'classCode',idrombel:'classCode',namakelas:'class',kelas:'class',rombel:'class',tingkat:'tingkat',status:'status',alamat:'address',rt:'rt',rw:'rw',dusun:'dusun',provinsi:'province',kabupaten:'city',kabupatenkota:'city',kabkota:'city',kota:'city',kecamatan:'district',desakelurahan:'village',desakel:'village',kelurahan:'village',kodepos:'postalCode',nohpsiswa:'studentPhone',nomorhpsiswa:'studentPhone',namaayah:'fatherName',statusayah:'fatherStatus',nohpayah:'fatherPhone',namaibu:'motherName',statusibu:'motherStatus',nohpibu:'motherPhone',namawali:'guardianName',hubunganwali:'guardianRelation',nikwali:'guardianNik',nohpwali:'guardianPhone',nomorkartukeluarga:'familyCard',kk:'familyCard',namakepalakeluarga:'familyHead',statusbelajarid:'learningIdStatus',usernamebelajarid:'learningIdUsername',emailsekolah:'schoolEmail'},
+      gtk:{gtkid:'id',idgtk:'id',id:'id',ern:'ern',erngtk:'ern',namalengkap:'name',nama:'name',jabatan:'role',jenisgtk:'type',jeniskelamin:'gender',jk:'gender',nohp:'phone',nomorhp:'phone',email:'email',status:'status'},
+      periodik:{siswaid:'siswaId',idsiswa:'siswaId',semesterid:'semesterId',idsemester:'semesterId'},
+      registrasi:{siswaid:'siswaId',idsiswa:'siswaId',nipd:'nipd',nis:'nipd'},
+      kelas:{classid:'classId',idkelas:'classId',kodekelas:'classId',namakelas:'name',nama:'name',tingkat:'level',tingkatkelas:'level',guruid:'guruId',idgtk:'guruId',walikelasid:'guruId',kapasitas:'capacity',status:'status',tahunajaranid:'tahunAjaranId'}
+    };
+    for(const [h,v] of Object.entries(source||{})){const n=normalize59(h),k=(aliases[kind]||{})[n];if(k&&String(v??'').trim()!=='')out[k]=String(v).trim();}
+    if(kind==='periodik'){for(const [k,l] of (periodFields||[])){const v=Object.entries(source||{}).find(([h])=>normalize59(h)===normalize59(l)||normalize59(h)===normalize59(k));if(v&&String(v[1]??'').trim()!=='')out[k]=String(v[1]).trim();}}
+    if(kind==='registrasi'){for(const [k,l] of (REG20||[])){const v=Object.entries(source||{}).find(([h])=>normalize59(h)===normalize59(l)||normalize59(h)===normalize59(k));if(v&&String(v[1]??'').trim()!=='')out[k]=String(v[1]).trim();}}
+    if(kind==='siswa'){out.nipd=String(out.nipd||'').trim();out.siswaId=String(out.siswaId||'').trim();const g=normalize59(out.gender||'');if(['l','lakilaki','pria','1'].includes(g))out.gender='L';else if(['p','perempuan','wanita','2'].includes(g))out.gender='P';if(out.birthDate&&/^\d{1,2}[\/.-]\d{1,2}[\/.-]\d{4}$/.test(out.birthDate)){const a=out.birthDate.split(/[\/.-]/);out.birthDate=a[2]+'-'+a[1].padStart(2,'0')+'-'+a[0].padStart(2,'0');}if(!out.status)out.status='Aktif';}
+    if(kind==='gtk'){out.id=String(out.id||'').trim();const g=normalize59(out.gender||'L');out.gender=['p','perempuan','wanita','2'].includes(g)?'P':'L';if(!out.type)out.type='Guru';if(!out.status)out.status='Aktif';}
+    if(kind==='kelas'){out.level=({'7':'VII','8':'VIII','9':'IX','vii':'VII','viii':'VIII','ix':'IX'})[String(out.level||'').trim().toLowerCase()]||String(out.level||'').toUpperCase();if(!out.capacity)out.capacity='32';if(!out.status)out.status='Aktif';}
+    return out;
+  }
+  function matrixToRows59(matrix,kind){
+    let best={score:0,index:-1};const norm=normalize59;
+    for(let i=0;i<Math.min(50,matrix.length);i++){
+      const keys=(matrix[i]||[]).map(norm);let score=0;
+      if(kind==='siswa'){if(keys.some(x=>['namalengkap','nama','namasiswa','namapesertadidik'].includes(x)))score+=4;if(keys.some(x=>['nipd','nis','siswaid'].includes(x)))score+=5;if(keys.some(x=>x==='nisn'))score+=2;if(keys.some(x=>['jeniskelamin','jk'].includes(x)))score++;}
+      else if(kind==='gtk'){if(keys.some(x=>['namalengkap','nama'].includes(x)))score+=4;if(keys.some(x=>['gtkid','idgtk'].includes(x)))score+=5;if(keys.some(x=>['ern','erngtk'].includes(x)))score+=3;if(keys.some(x=>['jabatan','jenisgtk'].includes(x)))score++;}
+      else if(kind==='periodik'){if(keys.some(x=>['siswaid','idsiswa'].includes(x)))score+=5;if(keys.some(x=>['semesterid','idsemester'].includes(x)))score+=5;if(keys.some(x=>['tinggibadan','beratbadan','lingkarkepala','saudarakandung','kategorijarak'].includes(x)))score+=3;}
+      else if(kind==='registrasi'){if(keys.some(x=>['siswaid','idsiswa'].includes(x)))score+=5;if(keys.some(x=>['nipd','nis'].includes(x)))score+=4;if(keys.some(x=>['jenispendaftaran','sekolahasal','hobi','citacita'].includes(x)))score+=3;}
+      else{if(keys.some(x=>['classid','idkelas','kodekelas'].includes(x)))score+=5;if(keys.some(x=>['namakelas','nama'].includes(x)))score+=4;if(keys.some(x=>['tingkat','tingkatkelas'].includes(x)))score+=3;}
+      if(score>best.score)best={score,index:i};
+    }
+    const min=kind==='siswa'?6:kind==='gtk'?7:(kind==='periodik'||kind==='registrasi')?8:8;if(best.index<0||best.score<min)throw new Error(kind==='siswa'?'Header Nama Lengkap dan NIPD/SiswaID tidak ditemukan.':kind==='gtk'?'Header GTKID/ERN dan Nama Lengkap tidak ditemukan.':'Header ClassID, Nama Kelas dan Tingkat tidak ditemukan.');
+    const headers=(matrix[best.index]||[]).map(x=>String(x??'').trim()),rows=[];
+    for(let i=best.index+1;i<matrix.length;i++){const vals=matrix[i]||[],o={};let filled=false;headers.forEach((h,j)=>{if(!h)return;const v=String(vals[j]??'').trim();o[h]=v;if(v)filled=true;});if(filled)rows.push(o);}
+    return {rows,headerRow:best.index+1,score:best.score};
+  }
+  function parseCsv59(text){const src=String(text||'').replace(/^\uFEFF/,'');let delim=',',best=-1;for(const d of [',',';','\t']){let q=false,n=0;for(const c of src.slice(0,2000)){if(c==='\"')q=!q;else if(c===d&&!q)n++;}if(n>best){best=n;delim=d;}}const rows=[];let row=[],cell='',quoted=false;for(let i=0;i<src.length;i++){const ch=src[i];if(ch==='\"'&&src[i+1]==='\"'&&quoted){cell+='\"';i++;}else if(ch==='\"')quoted=!quoted;else if(ch===delim&&!quoted){row.push(cell);cell='';}else if((ch==='\n'||ch==='\r')&&!quoted){if(ch==='\r'&&src[i+1]==='\n')i++;row.push(cell);if(row.some(v=>String(v).trim()))rows.push(row);row=[];cell='';}else cell+=ch;}row.push(cell);if(row.some(v=>String(v).trim()))rows.push(row);return rows;}
+  async function handleImportFile59(file){
+    if(!file)return;const ext=String(file.name.split('.').pop()||'').toLowerCase();if(!['xlsx','xls','csv'].includes(ext)){toast('Format file harus XLSX, XLS, atau CSV.');return;}
+    const kind=importType==='monitorGtk'?'gtk':importType==='monitorSiswa'?'siswa':importType;
+    try{let chosen=null,name='';if(ext==='csv'){chosen=matrixToRows59(parseCsv59(await file.text()),kind);name='CSV';}
+      else{if(!window.XLSX)throw new Error('Library Excel belum tersedia. Muat ulang halaman atau gunakan CSV.');const wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:false,cellNF:true,raw:false});let best=null;for(const sn of wb.SheetNames){const ws=wb.Sheets[sn];if(!ws)continue;const m=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:false,blankrows:false});try{const p=matrixToRows59(m,kind);if(!best||p.score>best.score||p.rows.length>best.rows.length)best={...p,name:sn};}catch(e){}}if(!best)throw new Error('Tidak ditemukan sheet dengan header sesuai jenis import.');chosen=best;name=best.name;}
+      pendingImportRows=chosen.rows;window.__importMeta58={file:file.name,sheet:name,headerRow:chosen.headerRow||1};const info=document.getElementById('importFileInfo');info.style.display='block';info.textContent=`✓ ${file.name} · Sheet: ${name} · Header baris ${chosen.headerRow||1} · ${pendingImportRows.length} baris`;
+      document.getElementById('importStatus').textContent=pendingImportRows.length?'File terbaca. Sistem akan memeriksa ID dan menentukan data baru atau pembaruan.':'Tidak ada baris data.';document.getElementById('importConfirm').disabled=!pendingImportRows.length;renderImportPreview59();
+    }catch(e){pendingImportRows=[];document.getElementById('importConfirm').disabled=true;document.getElementById('importStatus').textContent='File belum dapat diproses';toast('Gagal membaca Excel: '+e.message);console.error('SIMS V59 import',e);}
+  }
+  function renderImportPreview59(){const el=document.getElementById('importPreview');if(!el)return;if(!pendingImportRows.length){el.style.display='none';return;}const kind=importType==='monitorGtk'?'gtk':importType==='monitorSiswa'?'siswa':importType;const rows=pendingImportRows.slice(0,6).map(r=>mapImportRow59(r,kind));const cols=kind==='siswa'?[['siswaId','SiswaID'],['nipd','NIPD'],['name','Nama Lengkap'],['classCode','ClassID']]:kind==='gtk'?[['id','GTKID'],['ern','ERN GTK'],['name','Nama Lengkap'],['role','Jabatan']]:kind==='periodik'?[['siswaId','SiswaID'],['semesterId','SemesterID'],['tinggiBadan','Tinggi Badan'],['beratBadan','Berat Badan']]:kind==='registrasi'?[['siswaId','SiswaID'],['nipd','NIPD'],['registrationType','Jenis Pendaftaran'],['schoolEntryDate','Tanggal Masuk Sekolah']]:[['classId','ClassID'],['name','Nama Kelas'],['level','Tingkat'],['capacity','Kapasitas']];el.style.display='block';el.innerHTML=`<div style="overflow:auto"><table><thead><tr>${cols.map(c=>`<th>${escapeHtml(c[1])}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${escapeHtml(r[c[0]]||'—')}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div style="padding:8px 10px;font-size:11px;color:#64748b">Pratinjau ${Math.min(6,pendingImportRows.length)} dari ${pendingImportRows.length} baris. Header: baris ${window.__importMeta58?.headerRow||1}.</div>`;}
+  async function importOnline59(kind){
+    if(!token53){toast('Sesi login tidak tersedia. Silakan masuk kembali.');return false;}if(busy53)return false;
+    const updateOnly=kind==='monitorGtk'||kind==='monitorSiswa'||kind==='registrasi';const entity=kind==='monitorGtk'?'gtk':kind==='monitorSiswa'?'siswa':kind;const records=pendingImportRows.map(r=>mapImportRow59(r,entity));
+    const chunks=[];for(let i=0;i<records.length;i+=200)chunks.push(records.slice(i,i+200));
+    busy53=true;let created=0,updated=0,skipped=0,done=0;
+    try{
+      const previews=[];for(let i=0;i<chunks.length;i++){const p=await apiRequest('previewImport',{kind:entity,records:chunks[i],mode:updateOnly?'updateOnly':'upsert'});previews.push(p);if(p.errors?.length)throw new Error(p.errors.slice(0,15).join('\n'));created+=Number(p.created||0);updated+=Number(p.updated||0);skipped+=Number(p.skipped||0);}
+      if(!created&&!updated){throw new Error('Tidak ada data yang dapat diproses. Periksa ID utama pada file.');}
+      if(!await v35Confirm(`Hasil pemeriksaan ${entity.toUpperCase()}: ${created} data baru, ${updated} data diperbarui, ${skipped} dilewati. Lanjutkan penyimpanan ke database SIMS?`))return false;
+      created=0;updated=0;skipped=0;loading53(true,entity==='siswa'?'Mengimpor Data Siswa':entity==='gtk'?'Mengimpor Data GTK':entity==='kelas'?'Mengimpor Data Kelas':entity==='periodik'?'Mengimpor Data Periodik':'Mengimpor Registrasi Siswa',`Menyimpan ${records.length} baris ke database. Mohon tunggu hingga selesai.`);
+      for(let i=0;i<chunks.length;i++){
+        const requestId=id53();try{const result=await apiRequest(entity==='siswa'?'importSiswa':entity==='gtk'?'importGTK':entity==='kelas'?'importKelas':entity==='periodik'?'importPeriodik':'importRegistrasi',{records:chunks[i],mode:updateOnly?'updateOnly':'upsert',requestId});created+=Number(result.created||0);updated+=Number(result.updated||0);skipped+=Number(result.skipped||0);done+=chunks[i].length;}
+        catch(e){if(!e.code||['TRANSACTION_UNKNOWN','SERVER_ERROR'].includes(e.code))uncertain53=requestId;throw new Error(`Bagian ${i+1}/${chunks.length} gagal: ${e.message}${uncertain53?'. Status transaksi perlu diperiksa sebelum mengulang.':''}`);}
+      }
+      loading53(false);closeImportModal();pendingImportRows=[];await refresh53(page);toast(`Import ${entity.toUpperCase()} selesai: ${created} baru, ${updated} diperbarui, ${skipped} dilewati.`);return true;
+    }catch(e){loading53(false);error53(e);return false;}finally{busy53=false;}
+  }
+  const oldOpenImport59=openImportModal;
+  openImportModal=function(type){oldOpenImport59(type);const kind=type==='monitorGtk'?'gtk':type==='monitorSiswa'?'siswa':type;const mode=document.getElementById('importModeWrap58');if(mode)mode.hidden=true;const p=document.querySelector('#importBackdrop .import-instructions p');if(p)p.textContent=kind==='periodik'?'Unggah template Data Periodik sesuai semester aktif. Sistem mencocokkan berdasarkan SiswaID dan SemesterID.':kind==='registrasi'?'Unggah template Registrasi Siswa. SiswaID dan NIPD wajib cocok; sel kosong mempertahankan data lama.':`Unggah file Excel/CSV untuk ${kind.toUpperCase()}. Sistem mencocokkan berdasarkan ID utama. ID ditemukan = update; ID belum ditemukan = data baru; ID kosong = dibuat otomatis jika didukung.`;};
+  handleImportFile=handleImportFile59;
+  confirmImport=async function(){const kind=importType;if(['siswa','gtk','kelas','monitorGtk','monitorSiswa','periodik','registrasi'].includes(kind))return importOnline59(kind);return false;};
+  downloadImportTemplate=function(type){if(type==='periodik'){exportRows16(periodicScope16?.rows||[],'Template Data Periodik Siswa',false);return;}if(type==='registrasi'){exportRows16(regScope21||[],'Template Registrasi Siswa',false);return;}const monitor=type==='monitorGtk'||type==='monitorSiswa',kind=type==='monitorGtk'?'gtk':type==='monitorSiswa'?'siswa':type;const headers=kind==='siswa'?siswaHeaders:kind==='gtk'?gtkHeaders:kelasHeaders;if(!window.XLSX){toast('Library Excel belum termuat.');return;}const wb=XLSX.utils.book_new();let rows;if(monitor){rows=getExportRows(kind);if(!rows.length)rows=[Object.fromEntries(headers.map(h=>[h,'']))];}else rows=[Object.fromEntries(headers.map(h=>[h,'']))];const ws=XLSX.utils.json_to_sheet(rows);ws['!cols']=headers.map(h=>({wch:Math.max(16,h.length+3)}));const textCols=kind==='siswa'?['SiswaID','NIPD','NISN','NIK','No Hp Siswa','No Hp Ayah','No Hp Ibu']:kind==='gtk'?['GTKID','ERN GTK','No Hp']:['ClassID','GuruID'];const range=XLSX.utils.decode_range(ws['!ref']||'A1:A1');for(let c=range.s.c;c<=range.e.c;c++){const head=String(ws[XLSX.utils.encode_cell({r:0,c})]?.v||'');if(textCols.includes(head))for(let r=1;r<=Math.max(1,range.e.r);r++){const cell=ws[XLSX.utils.encode_cell({r,c})];if(cell){cell.t='s';cell.z='@';cell.v=String(cell.v??'');}}}XLSX.utils.book_append_sheet(wb,ws,'Data '+kind.toUpperCase());XLSX.writeFile(wb,(monitor?'Template_Update_Massal_':'Template_Import_')+kind.toUpperCase()+'.xlsx');};
+  const oldOpenPeriodic59=window.openPeriodicImport16; if(typeof oldOpenPeriodic59==='function')window.openPeriodicImport16=function(){oldOpenPeriodic59();const m=document.getElementById('importModeWrap58');if(m)m.hidden=true;};
+  const oldOpenReg59=window.openRegImport21; if(typeof oldOpenReg59==='function')window.openRegImport21=function(){oldOpenReg59();const m=document.getElementById('importModeWrap58');if(m)m.hidden=true;};
+  // ClassID field stays in its original position; only its value source changes to the readable ClassID.
+  const oldOpenForm59=openForm;
+  openForm=function(type,record=null){const r=type==='kelas'&&record?{...record,classId:record.classCode||record.classId||record.id}:record;oldOpenForm59(type,r);if(type==='kelas'){const id=document.querySelector('[name="classId"]'),name=document.querySelector('[name="name"]'),level=document.querySelector('[name="level"]');if(id){id.readOnly=false;id.removeAttribute('disabled');if(!record){let manual=false;id.addEventListener('input',()=>{manual=true;});const update=()=>{if(!manual&&name&&name.value){const n=({'VII':'7','VIII':'8','IX':'9'})[level?.value]||'';id.value=n+name.value.normalize('NFD').replace(/[^A-Za-z0-9]/g,'');}};name?.addEventListener('input',update);level?.addEventListener('change',update);}}}if(type==='siswa'){const sid=document.querySelector('[name="siswaId"]'),nipd=document.querySelector('[name="nis"]');if(sid){sid.readOnly=false;sid.removeAttribute('disabled');if(record){sid.value=record.siswaId||record.id||'';}else{let manual=false;sid.value=nipd?.value||'';sid.addEventListener('input',()=>{manual=true;});nipd?.addEventListener('input',()=>{if(!manual)sid.value=nipd.value;});}}}};
+  // Display visible ClassID, while foreign keys continue to use the internal class record ID.
+  classCard=function(k){const code=k.classCode||k.id;const count=siswa.filter(s=>s.classId===k.id&&s.status==='Aktif').length;const teacher=gtk.find(g=>g.id===k.guruId);return `<div class="class-card"><div class="class-top"><span class="class-code">${escapeHtml(code)}</span>${statusBadge(k.status||'Aktif')}</div><h3>${escapeHtml(k.level+' '+k.name)}</h3><p>Wali kelas: ${escapeHtml(teacher?.name||k.teacher||'Belum ditentukan')}</p><div class="class-meta"><div><small>KAPASITAS</small><b>${k.capacity} siswa</b></div><div><small>TERISI</small><b>${count} siswa</b></div></div><div class="class-progress"><span style="width:${Math.min(100,count/Math.max(1,k.capacity)*100)}%"></span></div><div class="class-bottom"><span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m16-13a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM22 21v-2a4 4 0 0 0-3-3.87"/></svg> ${count} siswa aktif</span><span>${Math.max(0,Number(k.capacity)-count)} kursi tersedia</span></div><div class="class-actions"><button class="action-icon" title="Edit kelas" aria-label="Edit kelas" onclick="editRecord('kelas','${escapeHtml(k.id)}')"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></button><button class="action-icon delete" title="Hapus kelas" aria-label="Hapus kelas" onclick="deleteRecord('kelas','${escapeHtml(k.id)}')"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6"/></svg></button></div></div>`;};
+  const oldGetExport59=getExportRows;getExportRows=function(type){if(type==='siswa')return oldGetExport59(type).map(r=>({...r,ClassID:kelas.find(k=>k.id===r.ClassID)?.classCode||r.ClassID}));if(type!=='kelas')return oldGetExport59(type);return kelas.map(k=>({'ID Kelas':k.id,'ClassID':k.classCode||'', 'Nama Kelas':k.name,'Tingkat':k.level,'GuruID':k.guruId||'','Kapasitas':k.capacity,'Status':k.status||'Aktif','ID Tahun Ajaran':k.tahunAjaranId||''}));};
+  // Use a true zero only after the server response; spinner remains limited to the pending state.
+  const oldShow59=show55;show55=function(p,e,first=false){oldShow59(p,e,first);const root=document.getElementById('view');if(e&&root)root.querySelectorAll('.master-stat strong,.stat h2,.request-stat strong,.sp-stat strong,.c29-stat strong,.stat51 strong,.stat45 strong').forEach(el=>{if(el.textContent.trim()==='—')el.textContent='0';});};
+})();
+</script>
+
 </body>
 </html>
